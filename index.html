@@ -1,1 +1,155 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الذكاء الاصطناعي: برنامج تعليمي</title>
+<meta name="theme-color" content="#0e7c86">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ذكاء اصطناعي">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#12263a;--mut:#4d6275;--acc:#0e7c86;--acc2:#f0b429;--ok:#1b7f4b;--bad:#b3322d;--line:#cfdbe3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a26;--card:#16283a;--ink:#e8f0f6;--mut:#9db3c4;--acc:#4fc3cd;--acc2:#f0b429;--ok:#5fd394;--bad:#ff8a84;--line:#2a4156;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a26;--card:#16283a;--ink:#e8f0f6;--mut:#9db3c4;--acc:#4fc3cd;--ok:#5fd394;--bad:#ff8a84;--line:#2a4156;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:17px;line-height:1.7;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding:20px 18px;max-width:640px;width:100%;margin:0 auto}
+h1{font-size:34px;line-height:1.3;font-weight:800;margin:0 0 10px}
+h2{font-size:24px;font-weight:800;margin:0 0 12px}
+p{margin:0 0 12px}
+button,select{font:inherit;color:inherit}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:800;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#0e1a26}}
+.btn:focus-visible,.nav button:focus-visible,.opt:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.net{width:100%;max-width:300px;height:auto;align-self:center;margin-bottom:6px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 10px;font-weight:500;cursor:pointer;text-align:center}
+.menu button:first-child{grid-column:span 2;background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.fb{min-height:1.5em;font-weight:500;margin-top:6px}
+ul{padding-inline-start:22px;margin:0 0 12px}li{margin-bottom:6px}
+.bar{height:8px;background:var(--line);border-radius:6px;margin-bottom:16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc2)}
+select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin-top:6px}
+.score{font-size:64px;font-weight:800;color:var(--acc);line-height:1.1}
+label{display:block;font-weight:500;margin-top:14px}input{width:100%;font:inherit;color:inherit;padding:12px;margin-top:6px;border-radius:10px;border:1px solid var(--line);background:var(--card)}input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}.err{color:var(--bad);font-weight:500;min-height:1.7em;margin-top:10px}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+.nav button{background:none;border:0;padding:10px 2px;font-size:15px;font-weight:500;cursor:pointer;border-radius:8px}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button:hover:not(:disabled){background:var(--bg)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="nav" aria-label="التنقل">
+<button onclick="go('home')">الرئيسية</button>
+<button id="bp" onclick="step(-1)">السابق</button>
+<button id="bn" onclick="step(1)">التالي</button>
+<button onclick="openHelp()">المساعدة</button>
+<button onclick="go('exit')">خروج</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s);
+const C=[["مقدمة","الذكاء الاصطناعي هو قدرة الأنظمة الحاسوبية على أداء مهام تحتاج عادة إلى ذكاء بشري، مثل فهم الكلام وتمييز الصور واتخاذ القرارات. هو لا «يفكر» كالإنسان، بل يتعلم أنماطًا من البيانات ويستخدمها في التنبؤ."],
+["التاريخ","في عام 1950 اقترح آلان تورينغ سؤاله الشهير: هل تستطيع الآلة أن تفكر؟ وفي 1956 وُلد المصطلح رسميًا في مؤتمر دارتموث. ثم مرّ المجال بفترات تفاؤل وفترات ركود، حتى جاءت طفرة البيانات الضخمة والتعلم العميق في العقد الماضي."],
+["الأنواع","<ul><li><b>الذكاء الضيق:</b> يؤدي مهمة واحدة محددة، وهو كل ما نستخدمه اليوم.</li><li><b>الذكاء العام:</b> يضاهي قدرات الإنسان في مجالات كثيرة، ولم يتحقق بعد.</li><li><b>التعلم الآلي:</b> أنظمة تتعلم من البيانات.</li><li><b>التعلم العميق:</b> تعلم آلي يعتمد على شبكات عصبية متعددة الطبقات.</li></ul>"],
+["التطبيقات","<ul><li><b>الصحة:</b> المساعدة في قراءة الصور الطبية.</li><li><b>التعليم:</b> شرح مخصص لكل متعلم.</li><li><b>النقل:</b> السيارات ذاتية القيادة بحساسات ورؤية حاسوبية.</li><li><b>اللغة:</b> الترجمة والمساعدات الصوتية والمحادثة.</li></ul>"],
+["المزايا والتحديات","<p><b>المزايا:</b> سرعة ودقة في المهام المتكررة، وتحليل بيانات ضخمة، وتوفر الوقت للإبداع.</p><p><b>التحديات:</b> انحياز البيانات، وحماية الخصوصية، والمعلومات الخاطئة، وأثر الأتمتة على الوظائف.</p>"],
+["المستقبل","المستقبل الأقرب هو التعاون بين الإنسان والآلة: الآلة تتولى التحليل والتكرار، والإنسان يحتفظ بالحكم والمسؤولية. ومن يتعلم استخدام الأدوات بوعي سيكون الأقدر على الاستفادة منها."]];
+const Q=[["الذكاء الاصطناعي هو:",["قدرة الآلات على أداء مهام تتطلب ذكاءً بشريًا","جهاز تخزين بيانات","لغة برمجة واحدة","شبكة إنترنت سريعة"],0],
+["ظهر مصطلح «الذكاء الاصطناعي» رسميًا عام:",["1936","1956","1986","2006"],1],
+["التعلم الآلي يعني أن النظام:",["يُبرمج بكل الإجابات مسبقًا","يتعلم الأنماط من البيانات","لا يحتاج بيانات","يعمل بلا حاسوب"],1],
+["الذكاء الاصطناعي الضيق:",["يضاهي الإنسان في كل شيء","يؤدي مهمة محددة","غير موجود","يشعر بالعواطف"],1],
+["مثال على معالجة اللغة الطبيعية:",["كاميرا مراقبة","مساعد محادثة","ساعة رقمية","حاسبة"],1],
+["الرؤية الحاسوبية تُستخدم في:",["تحليل الصور والفيديو","تنسيق النصوص","شحن البطارية","طباعة الورق"],0],
+["من مزايا الذكاء الاصطناعي:",["السرعة والدقة في المهام المتكررة","التخلص من كل الأخطاء دائمًا","عدم الحاجة إلى الإنسان","العمل بلا طاقة"],0],
+["من تحديات الذكاء الاصطناعي:",["انحياز البيانات","كثرة الألوان","صغر الشاشات","بطء الكتابة"],0],
+["من الاستخدام المسؤول:",["تصديق كل إجابة دون تحقق","التحقق من المعلومات قبل اعتمادها","نسخ العمل دون ذكر المصدر","مشاركة كلمات المرور"],1],
+["الذكاء الاصطناعي العام:",["متحقق ومنتشر اليوم","يماثل قدرات الإنسان ولم يتحقق بعد","اسم لتطبيق هاتف","نوع من الكابلات"],1],
+["التعلم العميق يعتمد على:",["الشبكات العصبية متعددة الطبقات","جداول الضرب","الطابعات","الحواسيب القديمة فقط"],0],
+["من تطبيقاته في الطب:",["المساعدة في تحليل الصور الطبية","استبدال الطبيب بالكامل","طباعة الوصفات فقط","تصنيع الدواء وحده"],0],
+["لحماية خصوصيتك عند استخدام أدوات الذكاء الاصطناعي:",["أشارك بياناتي الحساسة بحرية","لا أدخل بيانات شخصية حساسة","أستخدم كلمة مرور واحدة لكل شيء","أعطل كل الإعدادات"],1],
+["السيارات ذاتية القيادة تعتمد على:",["حساسات ورؤية حاسوبية","الحظ","سائق خفي","خرائط ورقية فقط"],0],
+["أقرب صورة للمستقبل هي:",["تعاون بين الإنسان والآلة","اختفاء دور الإنسان","توقف تطور المجال","منع كل التقنيات"],0]];
+const PAGES=["start","welcome","home","goals",0,1,2,3,4,5,"act","quiz","result","refs"];
+const PASS="ai2026";
+let authed=false,user="";
+let cur="login",last="home",qi=0,score=0,answered=false;
+const A=$("#app");
+function idx(){return PAGES.indexOf(cur)}
+function go(p){if(!authed&&p!=="login")return;if(p!=="help")last=p;cur=p;render();A.scrollTop=0}
+function step(d){const i=idx();if(i<0)return;if(PAGES[i]==="quiz"&&d>0&&!done)return;go(PAGES[Math.min(Math.max(i+d,0),PAGES.length-1)])}
+function openHelp(){if(cur!=="help")last=cur;cur="help";render()}
+let done=false;
+function nav(){const L=cur==="login";document.querySelectorAll(".nav button").forEach(b=>b.disabled=L);if(L)return;$("#bp").disabled=idx()<=0;$("#bn").disabled=idx()<0||idx()===PAGES.length-1||(cur==="quiz"&&!done)||cur==="start"}
+const NET='<svg class="net" viewBox="0 0 300 150" role="img" aria-label="شبكة عصبية مبسطة"><g stroke="var(--line)" stroke-width="2"><path d="M40 30L150 20M40 30L150 75M40 30L150 130M40 75L150 20M40 75L150 75M40 75L150 130M40 120L150 20M40 120L150 75M40 120L150 130M150 20L260 55M150 75L260 55M150 130L260 55M150 20L260 105M150 75L260 105M150 130L260 105"/></g><g fill="var(--acc)"><circle cx="40" cy="30" r="9"/><circle cx="40" cy="75" r="9"/><circle cx="40" cy="120" r="9"/><circle cx="150" cy="20" r="9"/><circle cx="150" cy="75" r="9"/><circle cx="150" cy="130" r="9"/></g><g fill="var(--acc2)"><circle cx="260" cy="55" r="11"/><circle cx="260" cy="105" r="11"/></g></svg>';
+function render(){
+let h="";
+if(cur==="login")h=`<div class="hero">${NET}<h1>تسجيل الدخول</h1><form onsubmit="return doLogin(event)"><label for="u">اسم المستخدم</label><input id="u" autocomplete="username" required><label for="p">كلمة السر</label><input id="p" type="password" autocomplete="current-password" required><div class="err" id="er" aria-live="polite"></div><button class="btn" type="submit">دخول</button></form></div>`;
+else if(cur==="start")h=`<div class="hero">${NET}<h1>الذكاء الاصطناعي</h1><p>برنامج تعليمي تفاعلي: تعرّف على المفهوم، وجرّب الأنشطة، ثم اختبر نفسك.</p><div><button class="btn" onclick="step(1)">ابدأ</button></div></div>`;
+else if(cur==="welcome")h=`<h2>مرحبًا ${esc(user)}</h2><p>في هذا البرنامج ستتعلم ما هو الذكاء الاصطناعي، وأين يُستخدم، وكيف تتعامل معه بمسؤولية.</p><p>المدة التقريبية: 20 دقيقة. استخدم الأزرار بالأسفل للتنقل في أي وقت.</p><button class="btn" onclick="step(1)">إلى القائمة الرئيسية</button>`;
+else if(cur==="home")h=`<h2>القائمة الرئيسية</h2><div class="menu"><button onclick="go('goals')">ابدأ من الأهداف</button><button onclick="go('goals')">الأهداف</button><button onclick="go(0)">المحتوى</button><button onclick="go('act')">الأنشطة</button><button onclick="go('quiz')">الاختبار</button><button onclick="go('refs')">المراجع</button><button onclick="openHelp()">المساعدة</button><button onclick="go('exit')">خروج</button></div>`;
+else if(cur==="goals")h=`<h2>أهداف البرنامج</h2><p>بعد إنهاء البرنامج ستكون قادرًا على:</p><ul><li>التعرف على مفهوم الذكاء الاصطناعي.</li><li>معرفة مجالاته.</li><li>التمييز بين أنواعه.</li><li>التعرف على مزاياه وتحدياته.</li><li>استخدام أدواته بشكل مسؤول.</li></ul>`;
+else if(typeof cur==="number"){const c=C[cur];h=`<div class="bar" aria-hidden="true"><i style="width:${(cur+1)/C.length*100}%"></i></div><h2>${c[0]}</h2><div class="card">${c[1].startsWith("<")?c[1]:"<p>"+c[1]+"</p>"}</div><p style="color:var(--mut)">الصفحة ${cur+1} من ${C.length}</p>`}
+else if(cur==="act")h=actHTML();
+else if(cur==="quiz")h=quizHTML();
+else if(cur==="result"){const p=Math.round(score/Q.length*100);h=`<h2>نتيجتك</h2><div class="card"><div class="score">${score}/${Q.length}</div><p>${p}%: ${p>=80?"ممتاز! أتقنت المادة.":p>=50?"جيد. راجع المحتوى وحاول مرة أخرى لتحسين نتيجتك.":"تحتاج إلى مراجعة. ارجع إلى المحتوى ثم أعد الاختبار."}</p></div><button class="btn" onclick="resetQuiz();go('quiz')">أعد الاختبار</button>`}
+else if(cur==="refs")h=`<h2>المراجع</h2><ul><li>Russell, S. &amp; Norvig, P. — Artificial Intelligence: A Modern Approach.</li><li>Turing, A. (1950) — Computing Machinery and Intelligence.</li><li>Goodfellow, I. et al. — Deep Learning.</li><li>اليونسكو — توصية بشأن أخلاقيات الذكاء الاصطناعي (2021).</li></ul>`;
+else if(cur==="help")h=`<h2>المساعدة</h2><ul><li><b>التالي / السابق:</b> للتنقل بين الصفحات بالترتيب.</li><li><b>الرئيسية:</b> للعودة إلى القائمة.</li><li><b>الأنشطة:</b> اختر إجابتك وسترى النتيجة فورًا.</li><li><b>الاختبار:</b> 15 سؤالًا، ولا يمكن تغيير الإجابة بعد اختيارها.</li></ul><button class="btn" onclick="go(last)">رجوع</button>`;
+else if(cur==="exit")h=`<div class="hero"><h2>شكرًا لك</h2><p>يمكنك إغلاق هذه الصفحة الآن، أو العودة لمراجعة ما تعلمته.</p><div><button class="btn" onclick="logout()">تسجيل الدخول من جديد</button></div></div>`;
+A.innerHTML=h;nav();
+}
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function doLogin(e){e.preventDefault();const u=$("#u").value.trim(),p=$("#p").value;if(!u){$("#er").textContent="اكتب اسم المستخدم.";return false}if(p!==PASS){$("#er").textContent="كلمة السر غير صحيحة. حاول مرة أخرى.";$("#p").value="";$("#p").focus();return false}authed=true;user=u;go("start");return false}
+function logout(){authed=false;user="";resetQuiz();go("login")}
+function resetQuiz(){qi=0;score=0;answered=false;done=false}
+function quizHTML(){
+if(done)return `<h2>الاختبار النهائي</h2><p>أنهيت الأسئلة. اضغط للانتقال إلى نتيجتك.</p><button class="btn" onclick="go('result')">عرض النتيجة</button>`;
+const q=Q[qi];
+return `<div class="bar" aria-hidden="true"><i style="width:${qi/Q.length*100}%"></i></div><p style="color:var(--mut)">السؤال ${qi+1} من ${Q.length}</p><h2>${q[0]}</h2>${q[1].map((o,i)=>`<button class="opt" onclick="ansQ(${i},this)">${o}</button>`).join("")}<div class="fb" id="fb" aria-live="polite"></div><div id="qn"></div>`}
+function ansQ(i,el){if(answered)return;answered=true;const q=Q[qi];
+document.querySelectorAll(".opt").forEach((b,j)=>{if(j===q[2])b.classList.add("ok");});
+if(i===q[2]){score++;$("#fb").textContent="إجابة صحيحة."}else{el.classList.add("bad");$("#fb").textContent="إجابة غير صحيحة. الصحيح: "+q[1][q[2]]}
+$("#qn").innerHTML=`<p></p><button class="btn" onclick="nextQ()">${qi===Q.length-1?"إنهاء الاختبار":"السؤال التالي"}</button>`}
+function nextQ(){answered=false;if(qi===Q.length-1){done=true;go('result');return}qi++;render()}
+const MC=[["أي مما يلي مثال على الذكاء الاصطناعي؟",["مترجم يعمل بالتعلم الآلي","مسطرة","مصباح عادي"],0],["الذكاء الاصطناعي يتعلم من:",["البيانات","الحظ فقط","اللون"],0]];
+const TF=[["الذكاء الاصطناعي المتاح اليوم هو ذكاء ضيق.",true],["الذكاء الاصطناعي لا يخطئ أبدًا.",false]];
+const MT=[["التعلم الآلي","أنظمة تتعلم من البيانات"],["الرؤية الحاسوبية","فهم الصور والفيديو"],["معالجة اللغة","فهم النصوص والكلام"]];
+function actHTML(){
+let h="<h2>الأنشطة</h2><h3>1. اختيار من متعدد</h3>";
+MC.forEach((m,k)=>h+=`<div class="card"><p>${m[0]}</p>${m[1].map((o,i)=>`<button class="opt" onclick="actA(this,${i===m[2]})">${o}</button>`).join("")}<div class="fb"></div></div>`);
+h+="<h3>2. صح أو خطأ</h3>";
+TF.forEach(t=>h+=`<div class="card"><p>${t[0]}</p><button class="opt" onclick="actA(this,${t[1]===true})">صح</button><button class="opt" onclick="actA(this,${t[1]===false})">خطأ</button><div class="fb"></div></div>`);
+h+="<h3>3. مطابقة</h3>";
+const ds=MT.map(m=>m[1]);
+MT.forEach((m,k)=>h+=`<div class="card"><p>${m[0]}</p><select onchange="mt(this,${k})" aria-label="${m[0]}"><option value="">اختر المعنى</option>${ds.map(d=>`<option>${d}</option>`).join("")}</select><div class="fb"></div></div>`);
+return h}
+function actA(b,ok){const c=b.parentElement;if(c.dataset.d)return;c.dataset.d=1;b.classList.add(ok?"ok":"bad");c.querySelector(".fb").textContent=ok?"أحسنت، إجابة صحيحة.":"ليست الإجابة الصحيحة. جرّب فهم المفهوم مرة أخرى."}
+function mt(s,k){const f=s.parentElement.querySelector(".fb");f.textContent=s.value===""?"":s.value===MT[k][1]?"مطابقة صحيحة.":"مطابقة غير صحيحة، جرّب خيارًا آخر."}
+render();
+/* تثبيت كتطبيق: أيقونة + manifest تُنشأ من الكود نفسه */
+(function(){try{
+function icon(n){const c=document.createElement("canvas");c.width=c.height=n;const x=c.getContext("2d"),s=n/512;
+x.fillStyle="#0e7c86";x.fillRect(0,0,n,n);
+const L=[[130,150],[130,256],[130,362]],M=[[256,120],[256,256],[256,392]],R=[[382,190],[382,322]];
+x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=5*s;
+[[L,M],[M,R]].forEach(p=>p[0].forEach(a=>p[1].forEach(b=>{x.beginPath();x.moveTo(a[0]*s,a[1]*s);x.lineTo(b[0]*s,b[1]*s);x.stroke()})));
+function d(p,col,r){x.fillStyle=col;p.forEach(q=>{x.beginPath();x.arc(q[0]*s,q[1]*s,r*s,0,7);x.fill()})}
+d(L,"#fff",26);d(M,"#fff",26);d(R,"#f0b429",32);
+return c.toDataURL("image/png")}
+const i192=icon(192),i512=icon(512);
+const a=document.createElement("link");a.rel="apple-touch-icon";a.href=i192;document.head.appendChild(a);
+const f=document.createElement("link");f.rel="icon";f.href=i192;document.head.appendChild(f);
+const m={name:"الذكاء الاصطناعي: برنامج تعليمي",short_name:"ذكاء اصطناعي",lang:"ar",dir:"rtl",start_url:location.href.split("#")[0],scope:location.href.split("#")[0].replace(/[^\/]*$/,""),display:"standalone",background_color:"#eef3f6",theme_color:"#0e7c86",icons:[{src:i192,sizes:"192x192",type:"image/png",purpose:"any"},{src:i512,sizes:"512x512",type:"image/png",purpose:"any"}]};
+const k=document.createElement("link");k.rel="manifest";k.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));document.head.appendChild(k);
+}catch(e){}})();
+</script>
+</body>
+</html>
