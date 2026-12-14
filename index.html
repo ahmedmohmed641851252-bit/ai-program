@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الذكاء الاصطناعي: برنامج تعليمي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0e7c86">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ذكاء اصطناعي">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef3f6;--card:#fff;--ink:#12263a;--mut:#4d6275;--acc:#0e7c86;--acc2:#f0b429;--ok:#1b7f4b;--bad:#b3322d;--line:#cfdbe3;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -16,7 +18,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0e1a26;--card:#16283a;--ink:#e8f0f6;--mut:#9db3c4;--acc:#4fc3cd;--ok:#5fd394;--bad:#ff8a84;--line:#2a4156;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:17px;line-height:1.7;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;font-size:17px;line-height:1.7;display:flex;flex-direction:column}
 main{flex:1;overflow-y:auto;padding:20px 18px;max-width:640px;width:100%;margin:0 auto}
 h1{font-size:34px;line-height:1.3;font-weight:800;margin:0 0 10px}
 h2{font-size:24px;font-weight:800;margin:0 0 12px}
@@ -134,22 +136,7 @@ return h}
 function actA(b,ok){const c=b.parentElement;if(c.dataset.d)return;c.dataset.d=1;b.classList.add(ok?"ok":"bad");c.querySelector(".fb").textContent=ok?"أحسنت، إجابة صحيحة.":"ليست الإجابة الصحيحة. جرّب فهم المفهوم مرة أخرى."}
 function mt(s,k){const f=s.parentElement.querySelector(".fb");f.textContent=s.value===""?"":s.value===MT[k][1]?"مطابقة صحيحة.":"مطابقة غير صحيحة، جرّب خيارًا آخر."}
 render();
-/* تثبيت كتطبيق: أيقونة + manifest تُنشأ من الكود نفسه */
-(function(){try{
-function icon(n){const c=document.createElement("canvas");c.width=c.height=n;const x=c.getContext("2d"),s=n/512;
-x.fillStyle="#0e7c86";x.fillRect(0,0,n,n);
-const L=[[130,150],[130,256],[130,362]],M=[[256,120],[256,256],[256,392]],R=[[382,190],[382,322]];
-x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=5*s;
-[[L,M],[M,R]].forEach(p=>p[0].forEach(a=>p[1].forEach(b=>{x.beginPath();x.moveTo(a[0]*s,a[1]*s);x.lineTo(b[0]*s,b[1]*s);x.stroke()})));
-function d(p,col,r){x.fillStyle=col;p.forEach(q=>{x.beginPath();x.arc(q[0]*s,q[1]*s,r*s,0,7);x.fill()})}
-d(L,"#fff",26);d(M,"#fff",26);d(R,"#f0b429",32);
-return c.toDataURL("image/png")}
-const i192=icon(192),i512=icon(512);
-const a=document.createElement("link");a.rel="apple-touch-icon";a.href=i192;document.head.appendChild(a);
-const f=document.createElement("link");f.rel="icon";f.href=i192;document.head.appendChild(f);
-const m={name:"الذكاء الاصطناعي: برنامج تعليمي",short_name:"ذكاء اصطناعي",lang:"ar",dir:"rtl",start_url:location.href.split("#")[0],scope:location.href.split("#")[0].replace(/[^\/]*$/,""),display:"standalone",background_color:"#eef3f6",theme_color:"#0e7c86",icons:[{src:i192,sizes:"192x192",type:"image/png",purpose:"any"},{src:i512,sizes:"512x512",type:"image/png",purpose:"any"}]};
-const k=document.createElement("link");k.rel="manifest";k.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));document.head.appendChild(k);
-}catch(e){}})();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
 </html>
