@@ -42,6 +42,7 @@ ul{padding-inline-start:22px;margin:0 0 12px}li{margin-bottom:6px}
 select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin-top:6px}
 .score{font-size:64px;font-weight:800;color:var(--acc);line-height:1.1}
 label{display:block;font-weight:500;margin-top:14px}input{width:100%;font:inherit;color:inherit;padding:12px;margin-top:6px;border-radius:10px;border:1px solid var(--line);background:var(--card)}input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}.err{color:var(--bad);font-weight:500;min-height:1.7em;margin-top:10px}
+#hud{display:flex;gap:10px;align-items:center;padding:6px 14px;background:var(--card);border-bottom:1px solid var(--line);font-size:15px;font-weight:500}#hud .bar{margin:0}.mc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.mem{aspect-ratio:1/1.1;border-radius:10px;border:1px solid var(--line);background:var(--acc);color:#fff;font:inherit;font-size:13px;padding:3px;cursor:pointer}.mem.up{background:var(--card);color:var(--ink)}.mem.ok{background:color-mix(in srgb,var(--ok) 25%,var(--card));color:var(--ink)}
 .nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
 .nav button{background:none;border:0;padding:10px 2px;font-size:15px;font-weight:500;cursor:pointer;border-radius:8px}
 .nav button:disabled{opacity:.35;cursor:default}
@@ -49,7 +50,7 @@ label{display:block;font-weight:500;margin-top:14px}input{width:100%;font:inheri
 </style>
 </head>
 <body>
-<main id="app"></main>
+<div id="hud"></div><main id="app"></main>
 <nav class="nav" aria-label="التنقل">
 <button onclick="go('home')">الرئيسية</button>
 <button id="bp" onclick="step(-1)">السابق</button>
@@ -64,8 +65,14 @@ const C=[["مقدمة","الذكاء الاصطناعي هو قدرة الأنظ
 ["الأنواع","<ul><li><b>الذكاء الضيق:</b> يؤدي مهمة واحدة محددة، وهو كل ما نستخدمه اليوم.</li><li><b>الذكاء العام:</b> يضاهي قدرات الإنسان في مجالات كثيرة، ولم يتحقق بعد.</li><li><b>التعلم الآلي:</b> أنظمة تتعلم من البيانات.</li><li><b>التعلم العميق:</b> تعلم آلي يعتمد على شبكات عصبية متعددة الطبقات.</li></ul>"],
 ["التطبيقات","<ul><li><b>الصحة:</b> المساعدة في قراءة الصور الطبية.</li><li><b>التعليم:</b> شرح مخصص لكل متعلم.</li><li><b>النقل:</b> السيارات ذاتية القيادة بحساسات ورؤية حاسوبية.</li><li><b>اللغة:</b> الترجمة والمساعدات الصوتية والمحادثة.</li></ul>"],
 ["المزايا والتحديات","<p><b>المزايا:</b> سرعة ودقة في المهام المتكررة، وتحليل بيانات ضخمة، وتوفر الوقت للإبداع.</p><p><b>التحديات:</b> انحياز البيانات، وحماية الخصوصية، والمعلومات الخاطئة، وأثر الأتمتة على الوظائف.</p>"],
+["كيف يتعلم الذكاء الاصطناعي؟","<ul><li><b>جمع البيانات:</b> صور ونصوص وأرقام تمثل المشكلة.</li><li><b>التدريب:</b> يجرّب النظام ويقارن توقعاته بالإجابة الصحيحة ويصحح نفسه.</li><li><b>الاختبار:</b> نقيس دقته على بيانات لم يرها من قبل.</li><li><b>التحسين:</b> نضيف بيانات أفضل ونعيد التدريب.</li></ul><p>جودة النتيجة تتبع جودة البيانات: بيانات ضعيفة تعني نظامًا ضعيفًا.</p>"],
+["مجالات متخصصة","<ul><li><b>معالجة اللغة الطبيعية:</b> فهم النصوص والترجمة وروبوتات المحادثة.</li><li><b>الرؤية الحاسوبية:</b> التعرف على الوجوه والأشياء وقراءة الصور الطبية.</li><li><b>التعرف على الكلام:</b> تحويل الصوت إلى نص.</li><li><b>أنظمة التوصية:</b> اقتراح الفيديوهات والمنتجات المناسبة لك.</li><li><b>الروبوتات:</b> آلات تدرك محيطها وتتحرك فيه.</li></ul>"],
+["الاستخدام المسؤول","<ul><li>تحقق من المعلومات قبل اعتمادها، فقد تكون خاطئة.</li><li>لا تدخل بياناتك الشخصية أو كلمات المرور.</li><li>اذكر المصدر ولا تنسب لنفسك ما أنتجته الأداة.</li><li>انتبه للانحياز في النتائج.</li><li>القرار النهائي يبقى للإنسان.</li></ul>"],
+["مفاهيم خاطئة شائعة","<ul><li><b>«الذكاء الاصطناعي يفهم كالبشر»:</b> هو يتعرف على أنماط، ولا يملك وعيًا.</li><li><b>«لا يخطئ أبدًا»:</b> يخطئ أحيانًا، وقد يختلق معلومات.</li><li><b>«سيحل محل كل الوظائف»:</b> سيغيّر كثيرًا منها ويخلق وظائف جديدة.</li><li><b>«هو خطر بطبيعته»:</b> الخطر يأتي من سوء الاستخدام وقلة الرقابة.</li></ul>"],
+["الذكاء الاصطناعي في حياتك","<ul><li>اقتراحات الفيديو والموسيقى على هاتفك.</li><li>التصحيح التلقائي والترجمة الفورية.</li><li>فتح الهاتف بالوجه أو البصمة.</li><li>الخرائط واقتراح أسرع طريق.</li><li>مرشحات الصور والكاميرا الذكية.</li></ul>"],
+["مهارات المستقبل","<ul><li><b>التفكير النقدي:</b> لا تصدق كل ما تراه.</li><li><b>صياغة الأسئلة:</b> كلما كان طلبك أوضح كانت النتيجة أفضل.</li><li><b>الإبداع:</b> ما تضيفه أنت لا تضيفه الآلة.</li><li><b>التعلم المستمر:</b> الأدوات تتغير بسرعة.</li></ul>"],
 ["المستقبل","المستقبل الأقرب هو التعاون بين الإنسان والآلة: الآلة تتولى التحليل والتكرار، والإنسان يحتفظ بالحكم والمسؤولية. ومن يتعلم استخدام الأدوات بوعي سيكون الأقدر على الاستفادة منها."]];
-const Q=[["الذكاء الاصطناعي هو:",["قدرة الآلات على أداء مهام تتطلب ذكاءً بشريًا","جهاز تخزين بيانات","لغة برمجة واحدة","شبكة إنترنت سريعة"],0],
+const QB=[["الذكاء الاصطناعي هو:",["قدرة الآلات على أداء مهام تتطلب ذكاءً بشريًا","جهاز تخزين بيانات","لغة برمجة واحدة","شبكة إنترنت سريعة"],0],
 ["ظهر مصطلح «الذكاء الاصطناعي» رسميًا عام:",["1936","1956","1986","2006"],1],
 ["التعلم الآلي يعني أن النظام:",["يُبرمج بكل الإجابات مسبقًا","يتعلم الأنماط من البيانات","لا يحتاج بيانات","يعمل بلا حاسوب"],1],
 ["الذكاء الاصطناعي الضيق:",["يضاهي الإنسان في كل شيء","يؤدي مهمة محددة","غير موجود","يشعر بالعواطف"],1],
@@ -79,15 +86,31 @@ const Q=[["الذكاء الاصطناعي هو:",["قدرة الآلات على
 ["من تطبيقاته في الطب:",["المساعدة في تحليل الصور الطبية","استبدال الطبيب بالكامل","طباعة الوصفات فقط","تصنيع الدواء وحده"],0],
 ["لحماية خصوصيتك عند استخدام أدوات الذكاء الاصطناعي:",["أشارك بياناتي الحساسة بحرية","لا أدخل بيانات شخصية حساسة","أستخدم كلمة مرور واحدة لكل شيء","أعطل كل الإعدادات"],1],
 ["السيارات ذاتية القيادة تعتمد على:",["حساسات ورؤية حاسوبية","الحظ","سائق خفي","خرائط ورقية فقط"],0],
-["أقرب صورة للمستقبل هي:",["تعاون بين الإنسان والآلة","اختفاء دور الإنسان","توقف تطور المجال","منع كل التقنيات"],0]];
-const PAGES=["start","welcome","home","goals",0,1,2,3,4,5,"act","quiz","result","refs"];
+["أقرب صورة للمستقبل هي:",["تعاون بين الإنسان والآلة","اختفاء دور الإنسان","توقف تطور المجال","منع كل التقنيات"],0],
+["أول خطوة في تدريب أي نظام هي:",["جمع البيانات","شراء شاشة","كتابة التقرير","إغلاق الجهاز"],0],
+["ما سبب الانحياز في نتائج بعض الأنظمة؟",["بيانات تدريب غير متوازنة","كثرة الأزرار","لون الشاشة","حجم الملف"],0],
+["التعرف على الكلام يعني:",["تحويل الصوت إلى نص","رسم الصور","ضغط الملفات","طباعة الصفحات"],0],
+["أنظمة التوصية تقترح لك:",["محتوى يناسب اهتماماتك","كلمات مرور","أرقام هواتف","عناوين المنازل"],0],
+["يقيس الاختبار دقة النظام على:",["بيانات لم يرها من قبل","بيانات التدريب فقط","لا شيء","صور الغلاف"],0],
+["الذكاء الاصطناعي قد يختلق معلومات، لذلك:",["نتحقق من المصادر","نصدق كل شيء","نتجاهل الأخطاء","نحذف الإجابة"],0],
+["أثر الأتمتة على الوظائف هو:",["تغيير كثير منها وخلق وظائف جديدة","اختفاء كل الوظائف","لا أثر إطلاقًا","زيادة الأخطاء فقط"],0],
+["من الأفضل عند استخدام الأدوات الذكية ألا:",["ندخل بيانات حساسة","نراجع الناتج","نتحقق من المصادر","نذكر المصدر"],0],
+["الروبوتات هي آلات:",["تدرك محيطها وتتحرك فيه","تخزن الصور فقط","تطبع فقط","لا تحتاج برمجة"],0],
+["تحسين النظام بعد الاختبار يكون بـ:",["بيانات أفضل وإعادة التدريب","إطفاء الجهاز","حذف النتائج","تغيير الاسم"],0],
+["من أنشأ اختبار تورينغ الشهير سؤالًا عن تفكير الآلة هو:",["آلان تورينغ","نيوتن","إديسون","أينشتاين"],0],
+["كلما قلّت جودة البيانات:",["ضعفت جودة النتيجة","تحسنت النتيجة","ثبتت النتيجة","اختفت النتيجة"],0],
+["الذكاء الاصطناعي يتعرف أساسًا على:",["الأنماط في البيانات","المشاعر الحقيقية","الأحلام","الأسرار"],0],
+["الشبكة العصبية الاصطناعية مستوحاة من:",["بنية الدماغ","شكل القمر","الساعة","الإنترنت"],0],
+["القرار النهائي في الأمور المهمة يجب أن يكون لـ:",["الإنسان","الآلة وحدها","الصدفة","الإعلان"],0]];
+let Q=[];function pick(){Q=QB.slice().sort(()=>Math.random()-.5).slice(0,15)}pick();
+const PAGES=["start","welcome","modes","home","goals",0,1,2,3,4,5,6,7,8,9,10,11,"act","games","quiz","result","refs"];
 const PASS="ai2026";
-let authed=false,user="";
+let authed=false,user="",mode=null;
 let cur="login",last="home",qi=0,score=0,answered=false;
 const A=$("#app");
 function idx(){return PAGES.indexOf(cur)}
-function go(p){if(!authed&&p!=="login")return;if(p!=="help")last=p;cur=p;render();A.scrollTop=0}
-function step(d){const i=idx();if(i<0)return;if(PAGES[i]==="quiz"&&d>0&&!done)return;go(PAGES[Math.min(Math.max(i+d,0),PAGES.length-1)])}
+function go(p){if(!authed&&p!=="login")return;if(p==="home"&&!mode)p="modes";if(p==="games"&&mode!=="games")return;clearInterval(tm);gm=null;if(p!=="help")last=p;cur=p;render();A.scrollTop=0}
+function step(d){const i=idx();if(i<0)return;if(PAGES[i]==="quiz"&&d>0&&!done)return;let j=Math.min(Math.max(i+d,0),PAGES.length-1);if(PAGES[j]==="games"&&mode!=="games")j=Math.min(Math.max(j+d,0),PAGES.length-1);go(PAGES[j])}
 function openHelp(){if(cur!=="help")last=cur;cur="help";render()}
 let done=false;
 function nav(){const L=cur==="login";document.querySelectorAll(".nav button").forEach(b=>b.disabled=L);if(L)return;$("#bp").disabled=idx()<=0;$("#bn").disabled=idx()<0||idx()===PAGES.length-1||(cur==="quiz"&&!done)||cur==="start"}
@@ -96,34 +119,65 @@ function render(){
 let h="";
 if(cur==="login")h=`<div class="hero">${NET}<h1>تسجيل الدخول</h1><form onsubmit="return doLogin(event)"><label for="u">اسم المستخدم</label><input id="u" autocomplete="username" required><label for="p">كلمة السر</label><input id="p" type="password" autocomplete="current-password" required><div class="err" id="er" aria-live="polite"></div><button class="btn" type="submit">دخول</button></form></div>`;
 else if(cur==="start")h=`<div class="hero">${NET}<h1>الذكاء الاصطناعي</h1><p>برنامج تعليمي تفاعلي: تعرّف على المفهوم، وجرّب الأنشطة، ثم اختبر نفسك.</p><div><button class="btn" onclick="step(1)">ابدأ</button></div></div>`;
+else if(cur==="modes")h=`<h2>اختر طريقة التعلم</h2><button class="opt" onclick="setMode('normal')">📖 التعلم العادي<br><small>قراءة المحتوى والأنشطة والاختبار</small></button><button class="opt" onclick="setMode('games')">🎮 الألعاب التعليمية<br><small>نقاط ومستويات وألعاب وأوسمة</small></button>`;
 else if(cur==="welcome")h=`<h2>مرحبًا ${esc(user)}</h2><p>في هذا البرنامج ستتعلم ما هو الذكاء الاصطناعي، وأين يُستخدم، وكيف تتعامل معه بمسؤولية.</p><p>المدة التقريبية: 20 دقيقة. استخدم الأزرار بالأسفل للتنقل في أي وقت.</p><button class="btn" onclick="step(1)">إلى القائمة الرئيسية</button>`;
-else if(cur==="home")h=`<h2>القائمة الرئيسية</h2><div class="menu"><button onclick="go('goals')">ابدأ من الأهداف</button><button onclick="go('goals')">الأهداف</button><button onclick="go(0)">المحتوى</button><button onclick="go('act')">الأنشطة</button><button onclick="go('quiz')">الاختبار</button><button onclick="go('refs')">المراجع</button><button onclick="openHelp()">المساعدة</button><button onclick="go('exit')">خروج</button></div>`;
+else if(cur==="home")h=`<h2>القائمة الرئيسية</h2><div class="menu"><button onclick="go('goals')">ابدأ من الأهداف</button><button onclick="go('goals')">الأهداف</button><button onclick="go(0)">المحتوى</button><button onclick="go('act')">الأنشطة</button>${mode==="games"?`<button onclick="go('games')">🎮 الألعاب</button>`:""}<button onclick="go('quiz')">الاختبار</button><button onclick="go('refs')">المراجع</button><button onclick="openHelp()">المساعدة</button><button onclick="go('modes')">تغيير الوضع</button><button onclick="go('exit')">خروج</button></div>`;
 else if(cur==="goals")h=`<h2>أهداف البرنامج</h2><p>بعد إنهاء البرنامج ستكون قادرًا على:</p><ul><li>التعرف على مفهوم الذكاء الاصطناعي.</li><li>معرفة مجالاته.</li><li>التمييز بين أنواعه.</li><li>التعرف على مزاياه وتحدياته.</li><li>استخدام أدواته بشكل مسؤول.</li></ul>`;
-else if(typeof cur==="number"){const c=C[cur];h=`<div class="bar" aria-hidden="true"><i style="width:${(cur+1)/C.length*100}%"></i></div><h2>${c[0]}</h2><div class="card">${c[1].startsWith("<")?c[1]:"<p>"+c[1]+"</p>"}</div><p style="color:var(--mut)">الصفحة ${cur+1} من ${C.length}</p>`}
+else if(typeof cur==="number"){if(!S.seen.includes(cur)){S.seen.push(cur);addXP(5)}const c=C[cur];h=`<div class="bar" aria-hidden="true"><i style="width:${(cur+1)/C.length*100}%"></i></div><h2>${c[0]}</h2><div class="card">${c[1].startsWith("<")?c[1]:"<p>"+c[1]+"</p>"}</div><p style="color:var(--mut)">الصفحة ${cur+1} من ${C.length}</p>`}
+else if(cur==="games")h=gamesHTML();
 else if(cur==="act")h=actHTML();
 else if(cur==="quiz")h=quizHTML();
 else if(cur==="result"){const p=Math.round(score/Q.length*100);h=`<h2>نتيجتك</h2><div class="card"><div class="score">${score}/${Q.length}</div><p>${p}%: ${p>=80?"ممتاز! أتقنت المادة.":p>=50?"جيد. راجع المحتوى وحاول مرة أخرى لتحسين نتيجتك.":"تحتاج إلى مراجعة. ارجع إلى المحتوى ثم أعد الاختبار."}</p></div><button class="btn" onclick="resetQuiz();go('quiz')">أعد الاختبار</button>`}
 else if(cur==="refs")h=`<h2>المراجع</h2><ul><li>Russell, S. &amp; Norvig, P. — Artificial Intelligence: A Modern Approach.</li><li>Turing, A. (1950) — Computing Machinery and Intelligence.</li><li>Goodfellow, I. et al. — Deep Learning.</li><li>اليونسكو — توصية بشأن أخلاقيات الذكاء الاصطناعي (2021).</li></ul>`;
 else if(cur==="help")h=`<h2>المساعدة</h2><ul><li><b>التالي / السابق:</b> للتنقل بين الصفحات بالترتيب.</li><li><b>الرئيسية:</b> للعودة إلى القائمة.</li><li><b>الأنشطة:</b> اختر إجابتك وسترى النتيجة فورًا.</li><li><b>الاختبار:</b> 15 سؤالًا، ولا يمكن تغيير الإجابة بعد اختيارها.</li></ul><button class="btn" onclick="go(last)">رجوع</button>`;
 else if(cur==="exit")h=`<div class="hero"><h2>شكرًا لك</h2><p>يمكنك إغلاق هذه الصفحة الآن، أو العودة لمراجعة ما تعلمته.</p><div><button class="btn" onclick="logout()">تسجيل الدخول من جديد</button></div></div>`;
-A.innerHTML=h;nav();
+A.innerHTML=h;hud();nav();
 }
 function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
 function doLogin(e){e.preventDefault();const u=$("#u").value.trim(),p=$("#p").value;if(!u){$("#er").textContent="اكتب اسم المستخدم.";return false}if(p!==PASS){$("#er").textContent="كلمة السر غير صحيحة. حاول مرة أخرى.";$("#p").value="";$("#p").focus();return false}authed=true;user=u;go("start");return false}
-function logout(){authed=false;user="";resetQuiz();go("login")}
-function resetQuiz(){qi=0;score=0;answered=false;done=false}
+function logout(){authed=false;user="";mode=null;resetQuiz();go("login")}
+let S={xp:0,seen:[],best:0,won:{}},gm=null,sp,tm,mm,od;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("aiprog")||"{}"))}catch(e){}
+function save(){try{localStorage.setItem("aiprog",JSON.stringify(S))}catch(e){}}
+function lvl(){return Math.floor(S.xp/100)+1}
+function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;top:56px;left:50%;transform:translateX(-50%);background:#f0b429;color:#12263a;padding:10px 18px;border-radius:20px;font-weight:800;z-index:9";document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function addXP(n){if(mode!=="games")return;const a=lvl();S.xp+=n;save();hud();if(lvl()>a)toast("مستوى جديد: "+lvl())}
+function hud(){const e=$("#hud");e.style.display=(mode==="games"&&!["login","start","welcome","modes"].includes(cur))?"flex":"none";e.innerHTML=`<b>المستوى ${lvl()}</b><div class="bar" style="flex:1"><i style="width:${S.xp%100}%"></i></div><span>${S.xp} نقطة</span>`}
+function badges(){return[["📖","قارئ",S.seen.length>=C.length],["🧠","مختبر",S.best>=12],["🎮","لاعب",Object.keys(S.won).length>0],["🏆","100 نقطة",S.xp>=100]]}
+function gamesHTML(){const b=`<button class="opt" style="width:auto;margin:0 0 10px" onclick="exitG()">رجوع للألعاب</button>`;
+if(gm==="speed")return b+speedH();if(gm==="mem")return b+memH();if(gm==="ord")return b+ordH();
+return `<h2>الألعاب التعليمية</h2><p>العب واكسب نقاطًا وارتقِ بمستواك.</p><button class="opt" onclick="startG('speed')">⚡ تحدي السرعة: ثلاث فرص ووقت محدد</button><button class="opt" onclick="startG('mem')">🧩 لعبة الذاكرة: طابق المصطلح بمعناه</button><button class="opt" onclick="startG('ord')">🔢 رتّب الخطوات: كيف يتعلم النظام؟</button><h3>أوسمتك</h3><div class="mc">${badges().map(x=>`<div class="card" style="text-align:center;padding:8px;opacity:${x[2]?1:.35}"><div style="font-size:26px">${x[0]}</div><div style="font-size:13px">${x[1]}</div></div>`).join("")}</div>`}
+function startG(g){gm=g;if(g==="speed")initSpeed();if(g==="mem")initMem();if(g==="ord")initOrd();render()}
+function exitG(){clearInterval(tm);gm=null;render()}
+const SP2=[["الرؤية الحاسوبية تحلل الصور.",true],["الذكاء الاصطناعي يشعر بالعواطف.",false],["البيانات الجيدة تحسّن النتائج.",true],["السيارة ذاتية القيادة تعمل بلا حساسات.",false],["قد تنحاز الأنظمة إذا انحازت بياناتها.",true]];
+function initSpeed(){sp={i:0,lives:3,sc:0,left:8,lock:false,q:TF.concat(SP2).sort(()=>Math.random()-.5)};tick()}
+function tick(){clearInterval(tm);sp.left=8;sp.lock=false;tm=setInterval(()=>{sp.left--;if(sp.left<=0)spA(null);else{const b=$("#tb");if(b)b.style.width=sp.left/8*100+"%"}},1000)}
+function spA(v){if(sp.lock)return;sp.lock=true;clearInterval(tm);const ok=v===sp.q[sp.i][1];if(ok)sp.sc+=15;else sp.lives--;$("#fb").textContent=ok?"صح! +15":v===null?"انتهى الوقت":"إجابة خاطئة";setTimeout(()=>{sp.i++;if(sp.lives<=0||sp.i>=sp.q.length){sp.end=true;S.won.speed=1;addXP(Math.floor(sp.sc/3));render()}else{render();tick()}},900)}
+function speedH(){if(sp.end)return `<h2>${sp.lives>0?"أحسنت!":"انتهت الفرص"}</h2><div class="card"><div class="score">${sp.sc}</div><p>نقطة في تحدي السرعة</p></div><button class="btn" onclick="startG('speed')">العب مرة أخرى</button>`;
+return `<p>العبارة ${sp.i+1} من ${sp.q.length} ${"❤️".repeat(sp.lives)}</p><div class="bar"><i id="tb" style="width:100%"></i></div><h2>${sp.q[sp.i][0]}</h2><button class="opt" onclick="spA(true)">صح</button><button class="opt" onclick="spA(false)">خطأ</button><div class="fb" id="fb" aria-live="polite"></div>`}
+function initMem(){const c=[];MT.forEach((m,k)=>{c.push([k,m[0]]);c.push([k,m[1]])});mm={c:c.sort(()=>Math.random()-.5),up:[],ok:[],mv:0,lock:false}}
+function memH(){if(mm.ok.length===mm.c.length)return `<h2>أحسنت!</h2><div class="card"><div class="score">${mm.mv}</div><p>محاولة لإكمال اللعبة</p></div><button class="btn" onclick="startG('mem')">من جديد</button>`;
+return `<p>المحاولات: ${mm.mv}</p><div class="mc">${mm.c.map((x,i)=>{const o=mm.ok.includes(i),u=mm.up.includes(i);return `<button class="mem ${o?"ok":u?"up":""}" onclick="flip(${i})">${o||u?x[1]:"؟"}</button>`}).join("")}</div>`}
+function flip(i){if(mm.lock||mm.up.includes(i)||mm.ok.includes(i))return;mm.up.push(i);if(mm.up.length===2){mm.mv++;const[a,b]=mm.up;if(mm.c[a][0]===mm.c[b][0]){mm.ok.push(a,b);mm.up=[];if(mm.ok.length===mm.c.length){S.won.mem=1;addXP(Math.max(10,40-mm.mv*2))}}else{mm.lock=true;render();setTimeout(()=>{mm.up=[];mm.lock=false;render()},900);return}}render()}
+const ST=["جمع البيانات","التدريب","الاختبار","التحسين"];
+function initOrd(){od={n:0,bad:0,o:ST.map((s,i)=>[s,i]).sort(()=>Math.random()-.5)}}
+function ordH(){if(od.n>=ST.length)return `<h2>ممتاز!</h2><p>هذا هو الترتيب الصحيح. عدد الأخطاء: ${od.bad}</p><button class="btn" onclick="startG('ord')">من جديد</button>`;
+return `<h2>رتّب الخطوات</h2><p>اضغط الخطوات بترتيبها الصحيح لتعلّم نظام ذكي. الخطوة رقم ${od.n+1}</p>${od.o.map(x=>x[1]<od.n?`<button class="opt ok" disabled>${x[1]+1}. ${x[0]}</button>`:`<button class="opt" onclick="ordA(${x[1]})">${x[0]}</button>`).join("")}<div class="fb" id="fb" aria-live="polite"></div>`}
+function ordA(i){if(i===od.n){od.n++;if(od.n>=ST.length){S.won.ord=1;addXP(Math.max(10,25-od.bad*5))}render()}else{od.bad++;$("#fb").textContent="ليست هذه الخطوة التالية، حاول مرة أخرى."}}
+function setMode(m){mode=m;go("home")}
+function resetQuiz(){pick();qi=0;score=0;answered=false;done=false}
 function quizHTML(){
 if(done)return `<h2>الاختبار النهائي</h2><p>أنهيت الأسئلة. اضغط للانتقال إلى نتيجتك.</p><button class="btn" onclick="go('result')">عرض النتيجة</button>`;
 const q=Q[qi];
 return `<div class="bar" aria-hidden="true"><i style="width:${qi/Q.length*100}%"></i></div><p style="color:var(--mut)">السؤال ${qi+1} من ${Q.length}</p><h2>${q[0]}</h2>${q[1].map((o,i)=>`<button class="opt" onclick="ansQ(${i},this)">${o}</button>`).join("")}<div class="fb" id="fb" aria-live="polite"></div><div id="qn"></div>`}
 function ansQ(i,el){if(answered)return;answered=true;const q=Q[qi];
 document.querySelectorAll(".opt").forEach((b,j)=>{if(j===q[2])b.classList.add("ok");});
-if(i===q[2]){score++;$("#fb").textContent="إجابة صحيحة."}else{el.classList.add("bad");$("#fb").textContent="إجابة غير صحيحة. الصحيح: "+q[1][q[2]]}
+if(i===q[2]){score++;addXP(10);$("#fb").textContent="إجابة صحيحة."}else{el.classList.add("bad");$("#fb").textContent="إجابة غير صحيحة. الصحيح: "+q[1][q[2]]}
 $("#qn").innerHTML=`<p></p><button class="btn" onclick="nextQ()">${qi===Q.length-1?"إنهاء الاختبار":"السؤال التالي"}</button>`}
-function nextQ(){answered=false;if(qi===Q.length-1){done=true;go('result');return}qi++;render()}
-const MC=[["أي مما يلي مثال على الذكاء الاصطناعي؟",["مترجم يعمل بالتعلم الآلي","مسطرة","مصباح عادي"],0],["الذكاء الاصطناعي يتعلم من:",["البيانات","الحظ فقط","اللون"],0]];
-const TF=[["الذكاء الاصطناعي المتاح اليوم هو ذكاء ضيق.",true],["الذكاء الاصطناعي لا يخطئ أبدًا.",false]];
-const MT=[["التعلم الآلي","أنظمة تتعلم من البيانات"],["الرؤية الحاسوبية","فهم الصور والفيديو"],["معالجة اللغة","فهم النصوص والكلام"]];
+function nextQ(){answered=false;if(qi===Q.length-1){done=true;S.best=Math.max(S.best,score);if(score>=12)addXP(30);save();go('result');return}qi++;render()}
+const MC=[["أي مما يلي مثال على الذكاء الاصطناعي؟",["مترجم يعمل بالتعلم الآلي","مسطرة","مصباح عادي"],0],["الذكاء الاصطناعي يتعلم من:",["البيانات","الحظ فقط","اللون"],0],["أي مما يلي من تطبيقات الرؤية الحاسوبية؟",["فتح الهاتف بالوجه","حاسبة جيب","مسطرة"],0],["المساعد الصوتي يستخدم:",["التعرف على الكلام","جهاز طباعة","مفتاح كهرباء"],0],["لتقليل الانحياز نحتاج إلى:",["بيانات متنوعة ومتوازنة","شاشة أكبر","ألوان أكثر"],0]];
+const TF=[["الذكاء الاصطناعي المتاح اليوم هو ذكاء ضيق.",true],["الذكاء الاصطناعي لا يخطئ أبدًا.",false],["يجب التحقق من معلومات الذكاء الاصطناعي.",true],["لا بأس بمشاركة كلمة المرور مع أي أداة.",false],["التعلم العميق يستخدم شبكات عصبية متعددة الطبقات.",true]];
+const MT=[["التعلم الآلي","أنظمة تتعلم من البيانات"],["الرؤية الحاسوبية","فهم الصور والفيديو"],["معالجة اللغة","فهم النصوص والكلام"],["أنظمة التوصية","اقتراح محتوى يناسبك"],["الروبوتات","آلات تدرك محيطها وتتحرك"]];
 function actHTML(){
 let h="<h2>الأنشطة</h2><h3>1. اختيار من متعدد</h3>";
 MC.forEach((m,k)=>h+=`<div class="card"><p>${m[0]}</p>${m[1].map((o,i)=>`<button class="opt" onclick="actA(this,${i===m[2]})">${o}</button>`).join("")}<div class="fb"></div></div>`);
@@ -133,7 +187,7 @@ h+="<h3>3. مطابقة</h3>";
 const ds=MT.map(m=>m[1]);
 MT.forEach((m,k)=>h+=`<div class="card"><p>${m[0]}</p><select onchange="mt(this,${k})" aria-label="${m[0]}"><option value="">اختر المعنى</option>${ds.map(d=>`<option>${d}</option>`).join("")}</select><div class="fb"></div></div>`);
 return h}
-function actA(b,ok){const c=b.parentElement;if(c.dataset.d)return;c.dataset.d=1;b.classList.add(ok?"ok":"bad");c.querySelector(".fb").textContent=ok?"أحسنت، إجابة صحيحة.":"ليست الإجابة الصحيحة. جرّب فهم المفهوم مرة أخرى."}
+function actA(b,ok){const c=b.parentElement;if(c.dataset.d)return;c.dataset.d=1;b.classList.add(ok?"ok":"bad");if(ok)addXP(5);c.querySelector(".fb").textContent=ok?"أحسنت، إجابة صحيحة.":"ليست الإجابة الصحيحة. جرّب فهم المفهوم مرة أخرى."}
 function mt(s,k){const f=s.parentElement.querySelector(".fb");f.textContent=s.value===""?"":s.value===MT[k][1]?"مطابقة صحيحة.":"مطابقة غير صحيحة، جرّب خيارًا آخر."}
 render();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
